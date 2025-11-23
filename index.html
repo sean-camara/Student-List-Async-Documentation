@@ -4,129 +4,90 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>02_Laboratory_Exercise_2_IntMobProg</title>
+
+    <!-- Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+    <script>hljs.highlightAll();</script>
+
     <style>
-        @page {
-            margin: 1in;
-        }
-        
+        @page { margin: 1in; }
+
         body {
             font-family: 'Times New Roman', Times, serif;
             line-height: 1.6;
-            max-width: 8.5in;
             margin: 0 auto;
-            padding: 40px;
+            padding: 5vw;
+            max-width: 900px;
             background: white;
             color: #000;
         }
-        
+
         .title-page {
             text-align: center;
-            padding: 100px 0;
-            page-break-after: always;
+            padding: 15vh 0;
         }
-        
+
         .title-page h1 {
-            font-size: 24pt;
+            font-size: clamp(20pt, 5vw, 28pt);
             margin-bottom: 30px;
             font-weight: bold;
             text-transform: uppercase;
         }
-        
+
         .title-page .subtitle {
-            font-size: 14pt;
-            margin: 20px 0;
-        }
-        
-        h1 {
-            font-size: 18pt;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            font-weight: bold;
-        }
-        
-        h2 {
-            font-size: 14pt;
-            margin-top: 25px;
-            margin-bottom: 12px;
-            font-weight: bold;
-        }
-        
-        h3 {
-            font-size: 12pt;
-            margin-top: 20px;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-        
-        p {
-            margin: 10px 0;
-            text-align: justify;
-        }
-        
-        ul, ol {
+            font-size: clamp(12pt, 3vw, 16pt);
             margin: 15px 0;
-            padding-left: 40px;
         }
-        
-        li {
-            margin: 8px 0;
-        }
-        
+
+        h1 { font-size: clamp(16pt, 4vw, 22pt); margin-top: 40px; font-weight: bold; }
+        h2 { font-size: clamp(14pt, 3.3vw, 18pt); margin-top: 28px; font-weight: bold; }
+        h3 { font-size: clamp(12pt, 3vw, 15pt); margin-top: 20px; font-weight: bold; }
+
+        p { margin: 10px 0; text-align: justify; }
+        ul, ol { padding-left: 25px; }
+        li { margin: 6px 0; }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
-            font-size: 11pt;
+            font-size: clamp(10pt, 2.2vw, 12pt);
+            margin: 10px 0;
         }
-        
-        table, th, td {
-            border: 1px solid #000;
-        }
-        
-        th, td {
-            padding: 10px;
-            text-align: left;
-        }
-        
-        th {
-            background-color: #f0f0f0;
-            font-weight: bold;
-        }
-        
+
+        table, th, td { border: 1px solid #000; }
+        th, td { padding: 10px; text-align: left; }
+        th { background: #f0f0f0; font-weight: bold; }
+
+        /* Syntax Highlighting Style */
         pre {
-            background: #f5f5f5;
-            border: 1px solid #ccc;
-            padding: 15px;
+            border-radius: 6px;
+            background: #1e1e1e !important;
+            color: #dcdcdc;
+            font-size: clamp(9pt, 2.5vw, 11pt);
+            padding: 14px;
+            white-space: pre-wrap;
             overflow-x: auto;
-            font-family: 'Courier New', monospace;
-            font-size: 10pt;
-            line-height: 1.4;
-            margin: 15px 0;
         }
-        
+
         code {
-            font-family: 'Courier New', monospace;
-            background: #f5f5f5;
-            padding: 2px 5px;
-            font-size: 10pt;
+            font-family: Consolas, "Courier New", monospace;
         }
-        
-        .section-number {
-            font-weight: bold;
-        }
-        
+
+        pre::-webkit-scrollbar { height: 6px; }
+        pre::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }
+        pre::-webkit-scrollbar-thumb:hover { background: #777; }
+
         @media print {
-            body {
-                padding: 0;
-            }
-            
-            .page-break {
-                page-break-before: always;
-            }
+            body { padding: 0; }
+            .title-page { page-break-after: always; }
         }
     </style>
 </head>
+
 <body>
+
     <div class="title-page">
         <h1>Student List App Using Asynchronous SQLite Implementation</h1>
         <div class="subtitle">.NET MAUI</div>
@@ -134,15 +95,14 @@
         <div class="subtitle">Intermediate Mobile Programming</div>
     </div>
 
-    <h1><span class="section-number">1.</span> Introduction</h1>
+    <h1>1. Introduction</h1>
     <p>This document explains the conversion of a synchronous Student List application into a fully asynchronous implementation using SQLiteAsyncConnection in .NET MAUI. The project is an enhancement of a previously completed exercise that stored student records using SQLite, but originally used synchronous database operations. The updated version now uses async and await in all SQLite database transactions and UI event handlers to ensure a responsive and smooth user experience.</p>
 
-    <h2><span class="section-number">1.1</span> Source of Original Project</h2>
+    <h2>1.1 Source of Original Project</h2>
     <p>The application in this documentation is an asynchronous upgrade of the original Student List App:</p>
     <p><a href="https://github.com/sean-camara/Student_List_App" target="_blank">https://github.com/sean-camara/Student_List_App</a></p><br>
 
-    <h1><span class="section-number">2.</span> Objectives of the Project</h1>
-    <p>The following objectives guided the conversion process:</p>
+    <h1>2. Objectives of the Project</h1>
     <ol>
         <li>Convert SQLite operations from synchronous to asynchronous</li>
         <li>Modify the database initialization method to return Task instead of void</li>
@@ -153,278 +113,163 @@
         <li>Add optional improvements such as editing, deleting, and loading more records asynchronously</li>
     </ol>
 
-    <h1><span class="section-number">3.</span> Task Completion Summary</h1>
+    <h1>3. Task Completion Summary</h1>
     <table>
         <thead>
-            <tr>
-                <th>Converted Method or Feature</th>
-                <th>Required</th>
-                <th>Status</th>
-            </tr>
+            <tr><th>Converted Method or Feature</th><th>Required</th><th>Status</th></tr>
         </thead>
         <tbody>
-            <tr>
-                <td>Init made asynchronous</td>
-                <td>Yes</td>
-                <td>Completed</td>
-            </tr>
-            <tr>
-                <td>SQLiteConnection replaced with SQLiteAsyncConnection</td>
-                <td>Yes</td>
-                <td>Completed</td>
-            </tr>
-            <tr>
-                <td>CreateTableAsync used and awaited</td>
-                <td>Yes</td>
-                <td>Completed</td>
-            </tr>
-            <tr>
-                <td>AddNewStudent updated to use InsertAsync</td>
-                <td>Yes</td>
-                <td>Completed</td>
-            </tr>
-            <tr>
-                <td>GetSection updated to use ToListAsync</td>
-                <td>Yes</td>
-                <td>Completed</td>
-            </tr>
-            <tr>
-                <td>UI event handlers modified to async and awaited</td>
-                <td>Yes</td>
-                <td>Completed</td>
-            </tr>
-            <tr>
-                <td>Additional CRUD features (edit, delete)</td>
-                <td>No</td>
-                <td>Added</td>
-            </tr>
-            <tr>
-                <td>Asynchronous paging (load more)</td>
-                <td>No</td>
-                <td>Added</td>
-            </tr>
+            <tr><td>Init made asynchronous</td><td>Yes</td><td>Completed</td></tr>
+            <tr><td>SQLiteConnection replaced with SQLiteAsyncConnection</td><td>Yes</td><td>Completed</td></tr>
+            <tr><td>CreateTableAsync used and awaited</td><td>Yes</td><td>Completed</td></tr>
+            <tr><td>AddNewStudent updated to use InsertAsync</td><td>Yes</td><td>Completed</td></tr>
+            <tr><td>GetSection updated to use ToListAsync</td><td>Yes</td><td>Completed</td></tr>
+            <tr><td>UI event handlers modified to async and awaited</td><td>Yes</td><td>Completed</td></tr>
+            <tr><td>Additional CRUD features (edit, delete)</td><td>No</td><td>Added</td></tr>
+            <tr><td>Asynchronous paging (load more)</td><td>No</td><td>Added</td></tr>
         </tbody>
     </table>
-    <p>All required tasks were fully implemented. Several extra improvements were also added to enhance usability and performance.</p>
 
-    <h1><span class="section-number">4.</span> Side-by-Side Code Comparison</h1>
+    <h1>4. Side-by-Side Code Comparison</h1>
 
-    <h2><span class="section-number">4.1</span> Database Initialization</h2>
-    
-    <h3><span class="section-number">4.1.1</span> Before (Synchronous)</h3>
-    <pre>public void Init()
+    <h2>4.1 Database Initialization</h2>
+    <h3>Before (Synchronous)</h3>
+    <pre><code class="language-csharp">public void Init()
 {
     if (conn != null) return;
     conn = new SQLiteConnection(dbPath);
-    conn.CreateTable&lt;Student&gt;();
-}</pre>
+    conn.CreateTable<Student>();
+}</code></pre>
 
-    <h3><span class="section-number">4.1.2</span> After (Asynchronous)</h3>
-    <pre>public async Task Init()
+    <h3>After (Asynchronous)</h3>
+    <pre><code class="language-csharp">public async Task Init()
 {
     if (conn != null) return;
     string dbPath = Path.Combine(FileSystem.AppDataDirectory, "students.db");
     conn = new SQLiteAsyncConnection(dbPath);
-    await conn.CreateTableAsync&lt;Student&gt;();
-}</pre>
+    await conn.CreateTableAsync<Student>();
+}</code></pre>
 
-    <h2><span class="section-number">4.2</span> Insert Operation</h2>
-    
-    <h3><span class="section-number">4.2.1</span> Before (Synchronous)</h3>
-    <pre>public void AddNewStudent(string name)
+    <h2>4.2 Insert Operation</h2>
+    <h3>Before (Synchronous)</h3>
+    <pre><code class="language-csharp">public void AddNewStudent(string name)
 {
     conn.Insert(new Student { Name = name });
-}</pre>
+}</code></pre>
 
-    <h3><span class="section-number">4.2.2</span> After (Asynchronous)</h3>
-    <pre>public async Task AddNewStudent(string name)
+    <h3>After (Asynchronous)</h3>
+    <pre><code class="language-csharp">public async Task AddNewStudent(string name)
 {
     await Init();
     await conn.InsertAsync(new Student { Name = name });
-}</pre>
+}</code></pre>
 
-    <h2><span class="section-number">4.3</span> Retrieve Operation</h2>
-    
-    <h3><span class="section-number">4.3.1</span> Before (Synchronous)</h3>
-    <pre>public List&lt;Student&gt; GetSection()
+    <h2>4.3 Retrieve Operation</h2>
+    <h3>Before (Synchronous)</h3>
+    <pre><code class="language-csharp">public List<Student> GetSection()
 {
-    return conn.Table&lt;Student&gt;().ToList();
-}</pre>
+    return conn.Table<Student>().ToList();
+}</code></pre>
 
-    <h3><span class="section-number">4.3.2</span> After (Asynchronous)</h3>
-    <pre>public async Task&lt;List&lt;Student&gt;&gt; GetSection()
-{
-    await Init();
-    return await conn.Table&lt;Student&gt;().ToListAsync();
-}</pre>
-
-    <h2><span class="section-number">4.4</span> Retrieve With Paging (New Feature)</h2>
-    
-    <h3><span class="section-number">4.4.1</span> Before</h3>
-    <p>Not present in original project</p>
-
-    <h3><span class="section-number">4.4.2</span> After (Asynchronous Paging)</h3>
-    <pre>public async Task&lt;List&lt;Student&gt;&gt; GetSection(int offset, int limit)
+    <h3>After (Asynchronous)</h3>
+    <pre><code class="language-csharp">public async Task<List<Student>> GetSection()
 {
     await Init();
-    return await conn.Table&lt;Student&gt;()
+    return await conn.Table<Student>().ToListAsync();
+}</code></pre>
+
+    <h2>4.4 Retrieve With Paging (New Feature)</h2>
+    <pre><code class="language-csharp">public async Task<List<Student>> GetSection(int offset, int limit)
+{
+    await Init();
+    return await conn.Table<Student>()
         .OrderBy(s => s.Id)
         .Skip(offset)
         .Take(limit)
         .ToListAsync();
-}</pre>
+}</code></pre>
 
-    <h2><span class="section-number">4.5</span> Update Operation (New Feature)</h2>
-    
-    <h3><span class="section-number">4.5.1</span> Before</h3>
-    <p>Not present in original project</p>
-
-    <h3><span class="section-number">4.5.2</span> After (Asynchronous)</h3>
-    <pre>public async Task&lt;bool&gt; UpdateStudentAsync(Student student)
+    <h2>4.5 Update Operation (New Feature)</h2>
+    <pre><code class="language-csharp">public async Task<bool> UpdateStudentAsync(Student student)
 {
     await Init();
-    return await conn.UpdateAsync(student) &gt; 0;
-}</pre>
+    return await conn.UpdateAsync(student) > 0;
+}</code></pre>
 
-    <h2><span class="section-number">4.6</span> Delete Operation (New Feature)</h2>
-    
-    <h3><span class="section-number">4.6.1</span> Before</h3>
-    <p>Not present in original project</p>
-
-    <h3><span class="section-number">4.6.2</span> After (Asynchronous)</h3>
-    <pre>public async Task&lt;bool&gt; DeleteStudentAsync(int id)
+    <h2>4.6 Delete Operation (New Feature)</h2>
+    <pre><code class="language-csharp">public async Task<bool> DeleteStudentAsync(int id)
 {
     await Init();
-    return await conn.DeleteAsync&lt;Student&gt;(id) &gt; 0;
-}</pre>
+    return await conn.DeleteAsync<Student>(id) > 0;
+}</code></pre>
 
-    <h2><span class="section-number">4.7</span> UI Handler for Adding a Student</h2>
-    
-    <h3><span class="section-number">4.7.1</span> Before (Synchronous)</h3>
-    <pre>private void OnNewButtonClicked(object sender, EventArgs e)
-{
-    App.StudentRepo.AddNewStudent(name);
-}</pre>
-
-    <h3><span class="section-number">4.7.2</span> After (Asynchronous)</h3>
-    <pre>private async void OnNewButtonClicked(object sender, EventArgs e)
+    <h2>4.7 UI Handler for Adding a Student</h2>
+    <pre><code class="language-csharp">private async void OnNewButtonClicked(object sender, EventArgs e)
 {
     await App.StudentRepo.AddNewStudent(name);
-}</pre>
+}</code></pre>
 
-    <h2><span class="section-number">4.8</span> UI Handler for Editing a Student (New Feature)</h2>
-    
-    <h3><span class="section-number">4.8.1</span> After Implementation</h3>
-    <pre>private async void OnEditClicked(object sender, EventArgs e)
+    <h2>4.8 UI Handler for Editing a Student</h2>
+    <pre><code class="language-csharp">private async void OnEditClicked(object sender, EventArgs e)
 {
     var btn = sender as Button;
     if (btn?.BindingContext is not Student student) return;
 
-    string result = await DisplayPromptAsync("Edit student", "Update name:", 
+    string result = await DisplayPromptAsync("Edit student", "Update name:",
         initialValue: student.Name);
     if (string.IsNullOrWhiteSpace(result)) return;
 
     student.Name = result.Trim();
     await App.StudentRepo.UpdateStudentAsync(student);
-}</pre>
+}</code></pre>
 
-    <h2><span class="section-number">4.9</span> UI Handler for Deleting a Student (New Feature)</h2>
-    
-    <h3><span class="section-number">4.9.1</span> After Implementation</h3>
-    <pre>private async void OnDeleteClicked(object sender, EventArgs e)
+    <h2>4.9 UI Handler for Deleting a Student</h2>
+    <pre><code class="language-csharp">private async void OnDeleteClicked(object sender, EventArgs e)
 {
     var btn = sender as Button;
     if (btn?.BindingContext is not Student student) return;
 
-    bool ok = await DisplayAlert("Delete", $"Delete \"{student.Name}\"?", 
+    bool ok = await DisplayAlert("Delete", $"Delete \"{student.Name}\"?",
         "Delete", "Cancel");
     if (!ok) return;
 
     await App.StudentRepo.DeleteStudentAsync(student.Id);
-}</pre>
+}</code></pre>
 
-    <h1><span class="section-number">5.</span> Database Design</h1>
-
-    <h2><span class="section-number">5.1</span> Student Model Definition</h2>
-    <pre>[PrimaryKey, AutoIncrement]
+    <h1>5. Database Design</h1>
+    <pre><code class="language-csharp">[PrimaryKey, AutoIncrement]
 public int Id { get; set; }
-public string Name { get; set; } = string.Empty;</pre>
+public string Name { get; set; } = string.Empty;</code></pre>
 
-    <h2><span class="section-number">5.2</span> Database Storage Location</h2>
-    <p>The SQLite database file is stored inside the application's local data path:</p>
-    <p><code>FileSystem.AppDataDirectory → "students.db"</code></p>
-
-    <h1><span class="section-number">6.</span> Testing and Expected Behavior</h1>
+    <h1>6. Testing and Expected Behavior</h1>
     <table>
         <thead>
-            <tr>
-                <th>Test Scenario</th>
-                <th>Expected Result</th>
-            </tr>
+            <tr><th>Test Scenario</th><th>Expected Result</th></tr>
         </thead>
         <tbody>
-            <tr>
-                <td>Adding a student</td>
-                <td>New student is saved with no UI freezing</td>
-            </tr>
-            <tr>
-                <td>Retrieving all students</td>
-                <td>Records appear asynchronously without delay</td>
-            </tr>
-            <tr>
-                <td>Editing a student</td>
-                <td>Name updates and reflects immediately</td>
-            </tr>
-            <tr>
-                <td>Deleting a student</td>
-                <td>Record disappears from UI and database</td>
-            </tr>
-            <tr>
-                <td>Application startup</td>
-                <td>Table is created without UI blocking</td>
-            </tr>
-            <tr>
-                <td>Scrolling long list</td>
-                <td>More records load smoothly using paging</td>
-            </tr>
+            <tr><td>Adding a student</td><td>New student is saved with no UI freezing</td></tr>
+            <tr><td>Retrieving all students</td><td>Records appear asynchronously without delay</td></tr>
+            <tr><td>Editing a student</td><td>Name updates and reflects immediately</td></tr>
+            <tr><td>Deleting a student</td><td>Record disappears from UI and database</td></tr>
+            <tr><td>Application startup</td><td>Table is created without UI blocking</td></tr>
+            <tr><td>Scrolling long list</td><td>More records load smoothly using paging</td></tr>
         </tbody>
     </table>
 
-    <h1><span class="section-number">7.</span> Performance Comparison</h1>
+    <h1>7. Performance Comparison</h1>
     <table>
         <thead>
-            <tr>
-                <th>Aspect</th>
-                <th>Synchronous</th>
-                <th>Asynchronous</th>
-            </tr>
+            <tr><th>Aspect</th><th>Synchronous</th><th>Asynchronous</th></tr>
         </thead>
         <tbody>
-            <tr>
-                <td>UI Freezing</td>
-                <td>Frequent</td>
-                <td>None</td>
-            </tr>
-            <tr>
-                <td>Startup Table Creation</td>
-                <td>Blocks UI</td>
-                <td>Background and smooth</td>
-            </tr>
-            <tr>
-                <td>Insert and Retrieve Speed</td>
-                <td>Noticeable delay</td>
-                <td>Smooth and responsive</td>
-            </tr>
-            <tr>
-                <td>Overall Experience</td>
-                <td>Poor for mobile</td>
-                <td>Optimized and modern</td>
-            </tr>
+            <tr><td>UI Freezing</td><td>Frequent</td><td>None</td></tr>
+            <tr><td>Startup Table Creation</td><td>Blocks UI</td><td>Background and smooth</td></tr>
+            <tr><td>Insert and Retrieve Speed</td><td>Noticeable delay</td><td>Smooth and responsive</td></tr>
+            <tr><td>Overall Experience</td><td>Poor for mobile</td><td>Optimized and modern</td></tr>
         </tbody>
     </table>
 
-    <h1><span class="section-number">8.</span> Enhancements Beyond Requirements</h1>
-    <p>The laboratory exercise required only converting the existing database methods (Init, AddNewStudent, and GetSection) and the UI handlers that call them. This implementation added several additional features not required in the original instructions:</p>
+    <h1>8. Enhancements Beyond Requirements</h1>
     <ul>
         <li>Editable student records (update feature)</li>
         <li>Removable student records (delete feature)</li>
@@ -434,7 +279,7 @@ public string Name { get; set; } = string.Empty;</pre>
         <li>Error handling using try/catch</li>
     </ul>
 
-    <h1><span class="section-number">9.</span> Conclusion</h1>
+    <h1>9. Conclusion</h1>
     <p>The project successfully converts the original synchronous SQLite MAUI application into a fully asynchronous implementation using SQLiteAsyncConnection. All required methods were updated to async and now use await in both repository and UI layers. Application performance is significantly improved, and additional CRUD and paging features extend the usefulness of the app beyond the laboratory requirements.</p>
 
 </body>
